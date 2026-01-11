@@ -1,0 +1,8 @@
+with open('text') as f:
+    text_a = f.read()
+model_a = markovify.Text(text_a, state_size=3)
+
+with open('text2') as f:
+    text_b = f.read()
+model_b = markovify.Text(text_b, state_size=3)
+model_combined = markovify.combine([ model_a, model_b ], [ 1, 1 ])
